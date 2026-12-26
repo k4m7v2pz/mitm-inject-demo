@@ -32,8 +32,8 @@ python3 src/https_proxy.py --port 8445 --origin http://127.0.0.1:8090 --inject &
 
 # 让 8445 变成"证书不对"的红页面（换 rogue 证书跑，不注入也能报错）
 python3 src/https_proxy.py --port 8445 --origin http://127.0.0.1:8090 --inject \
-  --cert secrets/hosts-rogue-ca/192.168.1.40.crt \
-  --key  secrets/hosts-rogue-ca/192.168.1.40.key &
+  --cert secrets/hosts-rogue-ca/192.168.1.100.crt \
+  --key  secrets/hosts-rogue-ca/192.168.1.100.key &
 ```
 
 正向代理（打公网站点，只在自己机器上验证，别挂到系统代理上长期跑）：
@@ -48,14 +48,14 @@ python3 src/mitm_proxy.py --port 8991 --ca-name rogue-ca  # 不受信 rogue 现�
 ```bash
 # 有没有被注入，看响应头
 curl -sI http://127.0.0.1:8081/ | grep -i x-injected
-curl -skI https://192.168.1.40:8443/ | grep -i x-injected   # 有 → 被改
-curl -skI https://192.168.1.40:8444/ | grep -i x-injected   # 无 → 干净
+curl -skI https://192.168.1.100:8443/ | grep -i x-injected   # 有 → 被改
+curl -skI https://192.168.1.100:8444/ | grep -i x-injected   # 无 → 干净
 
 # 8445 换成 rogue 证书后：不带 -k 必须失败
-curl -sS https://192.168.1.40:8445/ -o /dev/null
+curl -sS https://192.168.1.100:8445/ -o /dev/null
 #   curl: (60) SSL certificate problem: unable to get local issuer certificate
 # -k 相当于浏览器"继续前往"，此时页面仍是改过的
-curl -sk https://192.168.1.40:8445/ | grep -c _inject.js
+curl -sk https://192.168.1.100:8445/ | grep -c _inject.js
 ```
 
 正向代理（Playwright 不用系统代理，避免动系统设置）：

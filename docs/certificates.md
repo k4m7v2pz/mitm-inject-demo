@@ -27,7 +27,7 @@ openssl x509 -in ca.crt -outform der -out ca.cer        # 双击安装用的 DER
 
 # 2. 服务器证书，397 天（浏览器上限 398）
 openssl req -new -newkey rsa:2048 -nodes -sha256 \
-  -keyout ../secrets/server.key -out server.csr -subj "/CN=192.168.1.40/O=Doubao Lab"
+  -keyout ../secrets/server.key -out server.csr -subj "/CN=192.168.1.100/O=Doubao Lab"
 openssl x509 -req -in server.csr -CA ca.crt -CAkey ../secrets/ca.key -CAcreateserial \
   -days 397 -sha256 -extfile server.ext -out server.crt
 
@@ -39,7 +39,7 @@ chmod 700 ../secrets && chmod 600 ../secrets/*.key
 ```
 
 `server.ext` 里的 SAN 决定"这张证书能为哪些名字作证"，当前是
-`localhost`、`doubao.lab`、`*.doubao.lab`、`127.0.0.1`、`192.168.1.40`。
+`localhost`、`doubao.lab`、`*.doubao.lab`、`127.0.0.1`、`192.168.1.100`。
 
 ## 装在 macOS，不是装在浏览器
 
@@ -68,7 +68,7 @@ security verify-cert -c certs/server.crt
 #   装之前：CSSMERR_TP_NOT_TRUSTED
 #   装之后：certificate verification successful
 
-curl -sI https://192.168.1.40:8444/ --cacert certs/ca.crt | head -1
+curl -sI https://192.168.1.100:8444/ --cacert certs/ca.crt | head -1
 
 # 系统里现在有哪些"被显式信任"的证书（自己装的、安装程序塞的都会在这）
 security dump-trust-settings | grep '^Cert'
@@ -102,8 +102,8 @@ openssl x509 -req -in server.csr -CA ca.crt -CAkey ../secrets/ca.key -CAcreatese
 
 ```bash
 python3 src/https_proxy.py --port 8445 --origin http://127.0.0.1:8090 --inject \
-  --cert secrets/hosts-rogue-ca/192.168.1.40.crt \
-  --key  secrets/hosts-rogue-ca/192.168.1.40.key
+  --cert secrets/hosts-rogue-ca/192.168.1.100.crt \
+  --key  secrets/hosts-rogue-ca/192.168.1.100.key
 ```
 
 - 刷新 → `NET::ERR_CERT_AUTHORITY_INVALID`
@@ -115,7 +115,7 @@ rogue 那张叶子证书可以自己现签，不必依赖缓存：`--ca-name rog
 
 ```bash
 python3 src/mitm_proxy.py --port 8991 --ca-name rogue-ca &
-curl -sk https://192.168.1.40:8991/ -o /dev/null    # 触发签发
+curl -sk https://192.168.1.100:8991/ -o /dev/null    # 触发签发
 ```
 
 ## 一个已知坑

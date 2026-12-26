@@ -6,7 +6,7 @@ HTTPS 版：TLS 由本进程终止，再反代到原点 8080
 8443  HTTPS + 注入   → 页面右下角浮窗
 8444  HTTPS 不注入   → 同一个页面，干净，用来先验证「证书是否真的被信任」
 
-证书：certs/server.crt（由 certs/ca.crt 签发，SAN 含 192.168.1.40 / 127.0.0.1 / localhost / doubao.lab）
+证书：certs/server.crt（由 certs/ca.crt 签发，SAN 含 192.168.1.100 / 127.0.0.1 / localhost / doubao.lab）
 信任方式：把 certs/ca.crt 装进钥匙串并设为「始终信任」，之后浏览器不再弹警告。
 
 用法：

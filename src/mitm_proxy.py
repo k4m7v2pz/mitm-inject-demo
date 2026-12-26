@@ -94,7 +94,7 @@ def ensure_roots():
                 sys.stderr.write("[mitm] exported %d system roots\n" % out.count(b"BEGIN CERTIFICATE"))
         except Exception as e:  # noqa: BLE001
             sys.stderr.write("[mitm] export roots failed: %s\n" % e)
-    # 把本地 CA 也加进上游信任：不然代理去访问 https://192.168.1.40:8445
+    # 把本地 CA 也加进上游信任：不然代理去访问 https://192.168.1.100:8445
     # 这种由本地 CA 签发的内网站点，上游校验会失败
     try:
         if os.path.exists(CA_CRT):
