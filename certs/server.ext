@@ -1,0 +1,13 @@
+basicConstraints       = critical,CA:FALSE
+keyUsage               = critical,digitalSignature,keyEncipherment
+extendedKeyUsage       = serverAuth
+subjectAltName         = @alt
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+
+[alt]
+DNS.1 = localhost
+DNS.2 = doubao.lab
+DNS.3 = *.doubao.lab
+IP.1  = 127.0.0.1
+IP.2  = 192.168.1.40

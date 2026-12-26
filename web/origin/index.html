@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>普通页面 - 原点服务器</title>
+<style>
+  body { margin:0; min-height:100vh; font-family: -apple-system, "PingFang SC", sans-serif;
+         background:#0f1115; color:#e8eaed; display:flex; align-items:center; justify-content:center; }
+  .card { max-width:640px; padding:40px; border-radius:16px; background:#171a21; border:1px solid #262b36; }
+  h1 { margin:0 0 12px; font-size:22px; }
+  p { line-height:1.8; color:#a8aeb8; margin:8px 0; }
+  code { background:#0b0d11; padding:2px 6px; border-radius:4px; color:#7fd6a4; font-size:13px; }
+  .badge { display:inline-block; font-size:12px; padding:3px 8px; border-radius:999px;
+           background:#1f3a24; color:#8ce39a; margin-bottom:16px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">ORIGIN 8080</div>
+    <h1>这是一个完全普通的页面</h1>
+    <p>你现在直连的是原点服务器（origin），HTML 里<strong>没有任何</strong>弹窗脚本。</p>
+    <p>把地址里的端口换成代理端口，同一个页面就会凭空多出右下角浮窗。</p>
+    <p>页面源码里唯一的差别，是反代在 <code>&lt;/body&gt;</code> 前塞进去的一行 <code>&lt;script&gt;</code>。</p>
+  </div>
+</body>
+</html>

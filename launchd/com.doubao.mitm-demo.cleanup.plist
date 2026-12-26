@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.doubao.mitm-demo.cleanup</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/user2/Library/Application Support/doubao-mitm-demo/cleanup.sh</string>
+    </array>
+
+    <!-- 登录/加载时跑一次：脚本自带到期闸门，没到时间会立刻静默退出 -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- 2026-12-28 21:00 触发（StartCalendarInterval 不支持 Year 字段） -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Month</key>
+        <integer>12</integer>
+        <key>Day</key>
+        <integer>28</integer>
+        <key>Hour</key>
+        <integer>21</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/Users/user2/Library/Application Support/doubao-mitm-demo/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/user2/Library/Application Support/doubao-mitm-demo/launchd.err.log</string>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+    <key>LowPriorityIO</key>
+    <true/>
+</dict>
+</plist>

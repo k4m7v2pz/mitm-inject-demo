@@ -1,0 +1,14 @@
+[req]
+distinguished_name = dn
+x509_extensions    = v3_ca
+prompt             = no
+
+[dn]
+CN = Doubao Local Lab CA
+O  = Doubao Lab
+C  = CN
+
+[v3_ca]
+basicConstraints       = critical,CA:TRUE,pathlen:0
+keyUsage               = critical,keyCertSign,cRLSign
+subjectKeyIdentifier   = hash

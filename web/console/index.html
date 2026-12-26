@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>内网控制台 · 192.168.1.40</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,"PingFang SC",sans-serif; background:#0e1117; color:#e6e9ef; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:14px 24px;
+           border-bottom:1px solid #1e2530; background:#12161e; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:600; font-size:15px; }
+  .dot { width:9px; height:9px; border-radius:50%; background:#3ddc84; box-shadow:0 0 8px #3ddc84; }
+  .who { font-size:12px; color:#8b95a5; }
+  main { max-width:1000px; margin:0 auto; padding:28px 24px 60px; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  .sub { color:#8b95a5; font-size:13px; margin-bottom:24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  .card { background:#141922; border:1px solid #1f2733; border-radius:14px; padding:18px; }
+  .card h2 { margin:0 0 10px; font-size:13px; color:#8b95a5; font-weight:500; letter-spacing:.4px; }
+  .big { font-size:24px; font-weight:600; }
+  .unit { font-size:13px; color:#8b95a5; margin-left:4px; font-weight:400; }
+  .row { display:flex; justify-content:space-between; font-size:13px; padding:7px 0;
+         border-bottom:1px dashed #1e2530; color:#b7bfcc; }
+  .row:last-child { border-bottom:none; }
+  .ok { color:#3ddc84; }
+  .warn { color:#f0b429; }
+  .login { margin-top:26px; background:#141922; border:1px solid #1f2733; border-radius:14px; padding:20px; max-width:360px; }
+  .login input { width:100%; margin:8px 0; padding:10px 12px; border-radius:9px; border:1px solid #253040;
+                 background:#0d1117; color:#e6e9ef; font-size:13px; }
+  .login button { margin-top:10px; width:100%; padding:10px; border:none; border-radius:9px;
+                  background:#2b6ef2; color:#fff; font-size:13px; cursor:pointer; }
+  footer { text-align:center; color:#5b6472; font-size:12px; padding:20px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span> 内网控制台</div>
+  <div class="who">user2@homelab · https://192.168.1.40:8445</div>
+</header>
+
+<main>
+  <h1>家庭网络 · 概览</h1>
+  <div class="sub">这台 Mac 自己托管的一个局域网小站，正常走 HTTPS，证书由本地 CA 签发，浏览器显示正常小锁头。</div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>运行状态</h2>
+      <div class="big">7<span class="unit">天 4 小时</span></div>
+      <div class="row"><span>负载</span><span class="ok">0.42 / 0.38</span></div>
+      <div class="row"><span>内存</span><span>9.1 / 16 GB</span></div>
+    </div>
+    <div class="card">
+      <h2>磁盘</h2>
+      <div class="big">312<span class="unit">GB 可用</span></div>
+      <div class="row"><span>ThinkPlus</span><span class="ok">已挂载</span></div>
+      <div class="row"><span>AOC</span><span class="warn">在 ThinkPad 上</span></div>
+    </div>
+    <div class="card">
+      <h2>网络</h2>
+      <div class="big">192.168.1.40</div>
+      <div class="row"><span>网关</span><span>192.168.1.1</span></div>
+      <div class="row"><span>上行</span><span>走 VPN</span></div>
+    </div>
+  </div>
+
+  <div class="login">
+    <h2 style="margin:0 0 4px;font-size:14px">管理员登录</h2>
+    <div style="font-size:12px;color:#8b95a5">（假表单，用来演示"能被改写的不只是弹窗"）</div>
+    <input type="text" placeholder="用户名" autocomplete="off">
+    <input type="password" placeholder="密码" autocomplete="off">
+    <button>登录</button>
+  </div>
+
+  <footer>homelab console · 仅局域网可见</footer>
+</main>
+</body>
+</html>
