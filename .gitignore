@@ -1,8 +1,8 @@
 .DS_Store
 
 # 私钥与现签缓存：整体不入库，只留 README 让目录跟着仓库走
-/secrets/*
-!/secrets/README.md
+**/secrets/*
+!**/secrets/README.md
 
 # 证书产物同样不入库；仓库里只留模板（ca.cnf / server.ext / rogue.cnf）
 certs/*.crt
